@@ -13,6 +13,8 @@ namespace Logger.Serilog.Tests
     /// <summary>
     /// 验证 Logger.Core 到 Serilog 的适配行为。
     /// </summary>
+    // 两组夹具都会替换进程级Log.Logger，必须在同一测试集合内串行运行。
+    [Collection("Serilog global logger")]
     public sealed class SerilogLoggerTests : IDisposable
     {
         private readonly CollectingSink _sink;

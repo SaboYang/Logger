@@ -10,6 +10,8 @@ namespace Logger.Serilog.Tests
     /// <summary>
     /// 验证 Serilog 到 ILoggerOutput 的转发行为。
     /// </summary>
+    // 两组夹具都会替换进程级Log.Logger，必须在同一测试集合内串行运行。
+    [Collection("Serilog global logger")]
     public sealed class LoggerOutputSinkTests : IDisposable
     {
         private readonly RecordingLogger _logger = new RecordingLogger();
