@@ -342,7 +342,7 @@
                                             <Border x:Name="AccentBar"
                                                     Grid.Column="0"
                                                     Background="{Binding Level, Converter={StaticResource LogLevelToBrushConverter}}"
-                                                    CornerRadius="11,0,0,11"
+                                                    CornerRadius="0"
                                                     Opacity="1" />
 
                                             <TextBlock x:Name="TimeText"
