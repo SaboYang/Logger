@@ -15,3 +15,9 @@
 - 最终源代码复验完成：统一方案14个测试程序集763/763、0失败0跳过；Logger.NLog2/2、Serilog5/5、SQLite4/4。总控实际预览再次加载5页签、运行设计器并有序关闭，退出0；渲染图片已检查。
 
 - 2026-11-19：按用户要求把LogPanelControl日志行左侧AccentBar的CornerRadius改为0，使等级灯呈直角条形；保留原5宽度、等级颜色和日志行布局。仅静态XAML外观调整，不新增或运行单元测试，执行总控WPF构建确认接入。
+
+- 2026-11-21排查Serilog/NLog在VS显示未运行：CLI Debug分别5/5、2/2通过；实际VS提示所选测试无法全部发现。两个测试程序集因csproj禁用GenerateTargetFrameworkAttribute而缺少目标框架属性，直接VSTest诊断错误推断.NETCoreApp v1.0（SQLite正常为v8.0）。先仅移除此禁用项，恢复SDK框架元数据，待VS发现/运行复验；不改日志业务逻辑或NLog临时输出路径。
+
+- 2026-11-21日志测试VS复验完成：仅恢复两个测试项目TargetFrameworkAttribute生成，新DLL均标识.NETCoreApp v8.0。用户VS内实际点击Serilog组5/5、NLog组2/2通过，未运行7→0，警告清除；两个Debug构建0警告0错误，NLog临时输出路径无须修改。报告docs/testing/2026-11-21-vs-logger-tests.md，诊断artifacts/test-results/logger-investigation/。未提交；Auto仓库先前Designer夹具修复保持原状态。
+
+- 2026-11-21用户确认提交VS日志测试识别修复：两个测试csproj恢复目标框架属性生成，验证记录包含CLI与VS实跑Serilog5/5、NLog2/2通过。仅提交日志仓库相关四个文件，不混入Auto先前未提交测试修复，不推送远程。
