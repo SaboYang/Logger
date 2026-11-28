@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <VersionPrefix>1.0.6</VersionPrefix>
+    <VersionPrefix>1.0.7</VersionPrefix>
     <PackageVersion>$(VersionPrefix)</PackageVersion>
     <DefaultItemExcludesInProjectFolder>$(DefaultItemExcludesInProjectFolder);obj\**;bin\**;artifacts\**</DefaultItemExcludesInProjectFolder>
     <NuGetAudit>false</NuGetAudit>
