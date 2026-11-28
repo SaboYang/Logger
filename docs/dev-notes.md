@@ -29,3 +29,5 @@
 - 2026-11-28：为 LogPanelControl 增加 LogFontFamily 与 LogFontSize 依赖属性，默认 Consolas 11 号，应用于时间、等级和消息列；字体大小校验为大于零的有限数值。
 
 - 2026-11-28：恢复 LogPanelControl 日志行的消息悬停提示；紧凑行模板调整时曾移除原有 ToolTip 绑定。
+
+- 2026-11-28：将 WinForms LogPanelControl 的筛选、复制、清空按钮改为扁平样式，增加轻量悬停/按下底色，并以蓝色和危险红区分操作。

@@ -121,9 +121,15 @@ namespace Logger.WinForms.Controls
                 Width = 96,
                 Height = 28,
                 Margin = new Padding(0, 0, 8, 0),
-                FlatStyle = FlatStyle.System,
-                UseVisualStyleBackColor = true
+                FlatStyle = FlatStyle.Flat,
+                UseVisualStyleBackColor = false,
+                BackColor = Color.White,
+                ForeColor = Color.FromArgb(37, 99, 235),
+                Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point)
             };
+            _filterButton.FlatAppearance.BorderSize = 0;
+            _filterButton.FlatAppearance.MouseOverBackColor = Color.FromArgb(239, 246, 255);
+            _filterButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(219, 234, 254);
             _filterButton.Click += FilterButton_Click;
             _filterButton.MouseEnter += FilterSurface_MouseEnter;
             _filterButton.MouseLeave += FilterSurface_MouseLeave;
@@ -134,9 +140,15 @@ namespace Logger.WinForms.Controls
                 Width = 72,
                 Height = 28,
                 Margin = new Padding(0, 0, 8, 0),
-                FlatStyle = FlatStyle.System,
-                UseVisualStyleBackColor = true
+                FlatStyle = FlatStyle.Flat,
+                UseVisualStyleBackColor = false,
+                BackColor = Color.White,
+                ForeColor = Color.FromArgb(51, 65, 85),
+                Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point)
             };
+            _copyButton.FlatAppearance.BorderSize = 0;
+            _copyButton.FlatAppearance.MouseOverBackColor = Color.FromArgb(241, 245, 249);
+            _copyButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(226, 232, 240);
             _copyButton.Click += CopyButton_Click;
 
             _clearButton = new Button
@@ -145,9 +157,15 @@ namespace Logger.WinForms.Controls
                 Width = 86,
                 Height = 28,
                 Margin = new Padding(0),
-                FlatStyle = FlatStyle.System,
-                UseVisualStyleBackColor = true
+                FlatStyle = FlatStyle.Flat,
+                UseVisualStyleBackColor = false,
+                BackColor = Color.White,
+                ForeColor = Color.FromArgb(190, 24, 93),
+                Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point)
             };
+            _clearButton.FlatAppearance.BorderSize = 0;
+            _clearButton.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 241, 242);
+            _clearButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 228, 230);
             _clearButton.Click += ClearButton_Click;
 
             _headerLabel = new Label
