@@ -21,3 +21,5 @@
 - 2026-11-21日志测试VS复验完成：仅恢复两个测试项目TargetFrameworkAttribute生成，新DLL均标识.NETCoreApp v8.0。用户VS内实际点击Serilog组5/5、NLog组2/2通过，未运行7→0，警告清除；两个Debug构建0警告0错误，NLog临时输出路径无须修改。报告docs/testing/2026-11-21-vs-logger-tests.md，诊断artifacts/test-results/logger-investigation/。未提交；Auto仓库先前Designer夹具修复保持原状态。
 
 - 2026-11-21用户确认提交VS日志测试识别修复：两个测试csproj恢复目标框架属性生成，验证记录包含CLI与VS实跑Serilog5/5、NLog2/2通过。仅提交日志仓库相关四个文件，不混入Auto先前未提交测试修复，不推送远程。
+
+- 2026-11-28：按截图将 LogPanelControl 日志行改为紧凑单行布局，保留 ListBox 回收虚拟化、时间/等级颜色和消息省略显示；移除卡片边框、圆角徽章、行间距、悬停/选中模板状态及未使用的行装饰资源，以减少每条日志的视觉元素和模板工作。

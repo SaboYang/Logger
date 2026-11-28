@@ -31,15 +31,8 @@
             <GradientStop Color="#F7FFFFFF" Offset="0" />
             <GradientStop Color="#EEF7FAFD" Offset="1" />
         </LinearGradientBrush>
-        <SolidColorBrush x:Key="LogRowBrush" Color="#F8FFFFFF" />
-        <SolidColorBrush x:Key="LogRowBorderBrush" Color="#40D8E2EC" />
-        <SolidColorBrush x:Key="LogRowHoverBrush" Color="#FCFFFFFF" />
-        <SolidColorBrush x:Key="LogRowSelectedBrush" Color="#F0F8FCFF" />
-        <SolidColorBrush x:Key="LogRowSelectedBorderBrush" Color="#70D2E2F2" />
         <SolidColorBrush x:Key="LogRowTimestampBrush" Color="#FF6B7280" />
         <SolidColorBrush x:Key="LogRowMessageBrush" Color="#FF111827" />
-        <SolidColorBrush x:Key="LogRowBadgeBackgroundBrush" Color="#F6FBFEFF" />
-        <SolidColorBrush x:Key="LogRowBadgeBorderBrush" Color="#55D7E2EC" />
 
         <Style x:Key="HeaderActionButtonStyle" TargetType="Button">
             <Setter Property="MinWidth" Value="68" />
@@ -322,80 +315,43 @@
                                  VirtualizingPanel.VirtualizationMode="Recycling">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <Border x:Name="ItemBorder"
-                                            Margin="0,0,0,3"
-                                            Padding="8,5"
-                                            Background="{StaticResource LogRowBrush}"
-                                            BorderBrush="{StaticResource LogRowBorderBrush}"
-                                            BorderThickness="1"
-                                            CornerRadius="11"
-                                            ToolTip="{Binding Message}">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="5" />
-                                                <ColumnDefinition Width="10" />
-                                                <ColumnDefinition Width="92" />
-                                                <ColumnDefinition Width="74" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
+                                    <Grid Height="22" SnapsToDevicePixels="True">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="4" />
+                                            <ColumnDefinition Width="8" />
+                                            <ColumnDefinition Width="92" />
+                                            <ColumnDefinition Width="68" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
 
-                                            <Border x:Name="AccentBar"
-                                                    Grid.Column="0"
-                                                    Background="{Binding Level, Converter={StaticResource LogLevelToBrushConverter}}"
-                                                    CornerRadius="0"
-                                                    Opacity="1" />
+                                        <Border Grid.Column="0"
+                                                Margin="0,1"
+                                                Background="{Binding Level, Converter={StaticResource LogLevelToBrushConverter}}" />
 
-                                            <TextBlock x:Name="TimeText"
-                                                       Grid.Column="2"
-                                                       Margin="0"
-                                                       VerticalAlignment="Top"
-                                                       FontFamily="Consolas"
-                                                       FontSize="11.5"
-                                                       Foreground="{StaticResource LogRowTimestampBrush}"
-                                                       Text="{Binding Timestamp, StringFormat={}{0:HH:mm:ss.fff}}" />
+                                        <TextBlock Grid.Column="2"
+                                                   VerticalAlignment="Center"
+                                                   FontFamily="Consolas"
+                                                   FontSize="11"
+                                                   Foreground="{StaticResource LogRowTimestampBrush}"
+                                                   Text="{Binding Timestamp, StringFormat={}{0:HH:mm:ss.fff}}" />
 
-                                            <Border x:Name="LevelBadge"
-                                                    Grid.Column="3"
-                                                    HorizontalAlignment="Left"
-                                                    VerticalAlignment="Top"
-                                                    Padding="6,1"
-                                                    Background="{StaticResource LogRowBadgeBackgroundBrush}"
-                                                    BorderBrush="{StaticResource LogRowBadgeBorderBrush}"
-                                                    BorderThickness="1"
-                                                    CornerRadius="999">
-                                                <TextBlock FontFamily="Consolas"
-                                                           FontSize="11"
-                                                           FontWeight="SemiBold"
-                                                           Foreground="{Binding Level, Converter={StaticResource LogLevelToBrushConverter}}"
-                                                           Text="{Binding LevelText}" />
-                                            </Border>
+                                        <TextBlock Grid.Column="3"
+                                                   VerticalAlignment="Center"
+                                                   FontFamily="Consolas"
+                                                   FontSize="11"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{Binding Level, Converter={StaticResource LogLevelToBrushConverter}}"
+                                                   Text="{Binding LevelText}" />
 
-                                            <TextBlock x:Name="MessageText"
-                                                       Grid.Column="4"
-                                                       Margin="8,0,0,0"
-                                                       FontFamily="Consolas"
-                                                       FontSize="12"
-                                                       Foreground="{StaticResource LogRowMessageBrush}"
-                                                       LineHeight="14"
-                                                       Text="{Binding Message}"
-                                                       TextTrimming="CharacterEllipsis"
-                                                       TextWrapping="NoWrap" />
-                                        </Grid>
-                                    </Border>
-                                    <DataTemplate.Triggers>
-                                        <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
-                                            <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource LogRowHoverBrush}" />
-                                            <Setter TargetName="ItemBorder" Property="BorderBrush" Value="#8AD6DFEA" />
-                                        </DataTrigger>
-                                        <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
-                                            <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource LogRowSelectedBrush}" />
-                                            <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource LogRowSelectedBorderBrush}" />
-                                            <Setter TargetName="LevelBadge" Property="Background" Value="#F8FCFEFF" />
-                                            <Setter TargetName="LevelBadge" Property="BorderBrush" Value="{StaticResource LogRowSelectedBorderBrush}" />
-                                            <Setter TargetName="TimeText" Property="Foreground" Value="#FF334155" />
-                                            <Setter TargetName="MessageText" Property="Foreground" Value="#FF0F172A" />
-                                        </DataTrigger>
-                                    </DataTemplate.Triggers>
+                                        <TextBlock Grid.Column="4"
+                                                   VerticalAlignment="Center"
+                                                   FontFamily="Consolas"
+                                                   FontSize="11"
+                                                   Foreground="{StaticResource LogRowMessageBrush}"
+                                                   Text="{Binding Message}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   TextWrapping="NoWrap" />
+                                    </Grid>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
