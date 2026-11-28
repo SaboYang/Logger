@@ -65,6 +65,27 @@ namespace Logger.Wpf.Controls
                 typeof(LogPanelControl),
                 new PropertyMetadata(3000, OnMaxLogEntriesChanged));
 
+        /// <summary>
+        /// 标识日志行字体系列的依赖属性。
+        /// </summary>
+        public static readonly DependencyProperty LogFontFamilyProperty =
+            DependencyProperty.Register(
+                nameof(LogFontFamily),
+                typeof(FontFamily),
+                typeof(LogPanelControl),
+                new PropertyMetadata(new FontFamily("Consolas")));
+
+        /// <summary>
+        /// 标识日志行字体大小的依赖属性。
+        /// </summary>
+        public static readonly DependencyProperty LogFontSizeProperty =
+            DependencyProperty.Register(
+                nameof(LogFontSize),
+                typeof(double),
+                typeof(LogPanelControl),
+                new PropertyMetadata(11d),
+                IsValidLogFontSize);
+
         public static readonly DependencyProperty LoggerProperty =
             DependencyProperty.Register(
                 nameof(Logger),
@@ -103,6 +124,24 @@ namespace Logger.Wpf.Controls
         {
             get { return (int)GetValue(MaxLogEntriesProperty); }
             set { SetValue(MaxLogEntriesProperty, value); }
+        }
+
+        /// <summary>
+        /// 获取或设置日志行使用的字体系列。
+        /// </summary>
+        public FontFamily LogFontFamily
+        {
+            get { return (FontFamily)GetValue(LogFontFamilyProperty); }
+            set { SetValue(LogFontFamilyProperty, value); }
+        }
+
+        /// <summary>
+        /// 获取或设置日志行使用的字体大小，必须为大于零的有限值。
+        /// </summary>
+        public double LogFontSize
+        {
+            get { return (double)GetValue(LogFontSizeProperty); }
+            set { SetValue(LogFontSizeProperty, value); }
         }
 
         public ILoggerOutput Logger
@@ -282,6 +321,12 @@ namespace Logger.Wpf.Controls
                 control.SearchTextBox.Focus();
                 control.SearchTextBox.SelectAll();
             }), DispatcherPriority.Input);
+        }
+
+        private static bool IsValidLogFontSize(object value)
+        {
+            double fontSize = (double)value;
+            return fontSize > 0 && !double.IsNaN(fontSize) && !double.IsInfinity(fontSize);
         }
 
         private void AttachLogger(ILoggerOutput oldLogger, ILoggerOutput newLogger)

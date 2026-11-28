@@ -86,7 +86,7 @@ namespace Logger.Wpf.Controls
                 nameof(MaxLogEntries),
                 typeof(int),
                 typeof(LogTextPanelControl),
-                new PropertyMetadata(3000, OnMaxLogEntriesChanged));
+                new PropertyMetadata(500, OnMaxLogEntriesChanged));
 
         /// <summary>
         /// 获取或设置当前日志输出源。

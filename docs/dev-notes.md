@@ -23,3 +23,9 @@
 - 2026-11-21用户确认提交VS日志测试识别修复：两个测试csproj恢复目标框架属性生成，验证记录包含CLI与VS实跑Serilog5/5、NLog2/2通过。仅提交日志仓库相关四个文件，不混入Auto先前未提交测试修复，不推送远程。
 
 - 2026-11-28：按截图将 LogPanelControl 日志行改为紧凑单行布局，保留 ListBox 回收虚拟化、时间/等级颜色和消息省略显示；移除卡片边框、圆角徽章、行间距、悬停/选中模板状态及未使用的行装饰资源，以减少每条日志的视觉元素和模板工作。
+
+- 2026-11-28：将 LogTextPanelControl 的 MaxLogEntries 默认值从 3000 调整为 500，降低 RichTextBox 默认文档的最大日志条数。
+
+- 2026-11-28：为 LogPanelControl 增加 LogFontFamily 与 LogFontSize 依赖属性，默认 Consolas 11 号，应用于时间、等级和消息列；字体大小校验为大于零的有限数值。
+
+- 2026-11-28：恢复 LogPanelControl 日志行的消息悬停提示；紧凑行模板调整时曾移除原有 ToolTip 绑定。

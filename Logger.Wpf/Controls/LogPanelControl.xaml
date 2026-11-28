@@ -315,7 +315,9 @@
                                  VirtualizingPanel.VirtualizationMode="Recycling">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <Grid Height="22" SnapsToDevicePixels="True">
+                                    <Grid Height="22"
+                                          SnapsToDevicePixels="True"
+                                          ToolTip="{Binding Message}">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="4" />
                                             <ColumnDefinition Width="8" />
@@ -330,23 +332,23 @@
 
                                         <TextBlock Grid.Column="2"
                                                    VerticalAlignment="Center"
-                                                   FontFamily="Consolas"
-                                                   FontSize="11"
+                                                   FontFamily="{Binding LogFontFamily, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                   FontSize="{Binding LogFontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                    Foreground="{StaticResource LogRowTimestampBrush}"
                                                    Text="{Binding Timestamp, StringFormat={}{0:HH:mm:ss.fff}}" />
 
                                         <TextBlock Grid.Column="3"
                                                    VerticalAlignment="Center"
-                                                   FontFamily="Consolas"
-                                                   FontSize="11"
+                                                   FontFamily="{Binding LogFontFamily, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                   FontSize="{Binding LogFontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                    FontWeight="SemiBold"
                                                    Foreground="{Binding Level, Converter={StaticResource LogLevelToBrushConverter}}"
                                                    Text="{Binding LevelText}" />
 
                                         <TextBlock Grid.Column="4"
                                                    VerticalAlignment="Center"
-                                                   FontFamily="Consolas"
-                                                   FontSize="11"
+                                                   FontFamily="{Binding LogFontFamily, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                   FontSize="{Binding LogFontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                    Foreground="{StaticResource LogRowMessageBrush}"
                                                    Text="{Binding Message}"
                                                    TextTrimming="CharacterEllipsis"
