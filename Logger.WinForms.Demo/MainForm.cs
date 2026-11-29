@@ -253,6 +253,7 @@ logger.Error(""line1\r\nline2"");"
             {
                 Dock = DockStyle.Fill,
                 Header = "WinForms 日志演示",
+                Theme = Logger.WinForms.Controls.LogPanelTheme.Industrial,
                 MaxLogEntries = 30000,
                 Margin = new Padding(0)
             };

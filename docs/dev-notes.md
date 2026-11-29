@@ -30,6 +30,10 @@
 
 - 2026-11-28：恢复 LogPanelControl 日志行的消息悬停提示；紧凑行模板调整时曾移除原有 ToolTip 绑定。
 
+- 2026-11-29：为 WinForms/WPF LogPanelControl 增加原生 Default/Industrial 主题，工业主题使用石墨色外框、标题栏和日志区，搭配高对比文字/等级色；两个对应 Demo 的日志面板启用工业主题。
+
+- 2026-11-29：为 WinForms 的 WPF 宿主包装控件转发 WPF LogPanelControl.Theme，并在 WpfHostForm 的实际宿主及示例代码中设为 Industrial，避免打开宿主后回落到默认主题。
+
 - 2026-11-28：将 WinForms LogPanelControl 的筛选、复制、清空按钮改为扁平样式，增加轻量悬停/按下底色，并以蓝色和危险红区分操作。
 
 - 2026-11-28：统一 NuGet 版本升至 1.0.7（从 1.0.6 修订号递增），同步发布说明；8 个库均成功生成 Release 包，等待 NuGet API Key 后发布。

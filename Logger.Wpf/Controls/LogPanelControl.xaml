@@ -72,6 +72,13 @@
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Theme, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="Industrial">
+                    <Setter Property="Foreground" Value="#FFE5E7EB" />
+                    <Setter Property="Background" Value="#FF29323A" />
+                    <Setter Property="BorderBrush" Value="#FF46515B" />
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
 
         <Style x:Key="PrimaryHeaderButtonStyle"
@@ -148,11 +155,22 @@
                                   Color="#FF0F172A" />
             </Border.Effect>
         </Border>
-        <Border Background="{StaticResource PanelSurfaceBrush}"
-                BorderBrush="#FFE5E7EB"
+        <Border BorderBrush="#FFE5E7EB"
                 BorderThickness="1"
                 CornerRadius="10"
                 Padding="5">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Background" Value="{StaticResource PanelSurfaceBrush}" />
+                    <Setter Property="BorderBrush" Value="#FFE5E7EB" />
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Theme, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="Industrial">
+                            <Setter Property="Background" Value="#FF20272D" />
+                            <Setter Property="BorderBrush" Value="#FF46515B" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
 
             <Grid>
                 <Grid.RowDefinitions>
@@ -162,11 +180,21 @@
                 </Grid.RowDefinitions>
 
                 <Border Grid.Row="0"
-                        Background="{StaticResource HeaderSurfaceBrush}"
-                        BorderBrush="#FFE5E7EB"
                         BorderThickness="1"
                         CornerRadius="8"
                         Padding="6,5">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="{StaticResource HeaderSurfaceBrush}" />
+                            <Setter Property="BorderBrush" Value="#FFE5E7EB" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Theme, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="Industrial">
+                                    <Setter Property="Background" Value="#FF29323A" />
+                                    <Setter Property="BorderBrush" Value="#FF46515B" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
@@ -177,8 +205,18 @@
                         <TextBlock Text="{Binding Header, RelativeSource={RelativeSource AncestorType=UserControl}}"
                  FontFamily="Microsoft YaHei UI"
                  FontSize="12"
-                 FontWeight="Bold"
-                 Foreground="#FF0F172A" />
+                 FontWeight="Bold">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="#FF0F172A" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Theme, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="Industrial">
+                                            <Setter Property="Foreground" Value="#FFE5E7EB" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
 
                         <Border x:Name="SearchContainer"
                                 Grid.Column="1"
@@ -295,11 +333,21 @@
                 </Border>
 
                 <Border Grid.Row="2"
-                        Background="{StaticResource LogSurfaceBrush}"
-                        BorderBrush="#60D8E2EC"
                         BorderThickness="1"
                         CornerRadius="14"
                         Padding="7">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="{StaticResource LogSurfaceBrush}" />
+                            <Setter Property="BorderBrush" Value="#60D8E2EC" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Theme, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="Industrial">
+                                    <Setter Property="Background" Value="#FF171C21" />
+                                    <Setter Property="BorderBrush" Value="#FF46515B" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
                     <Grid>
                         <ListBox x:Name="LogList"
                                  Background="Transparent"
@@ -330,7 +378,7 @@
                                                 Margin="0,1"
                                                 Background="{Binding Level, Converter={StaticResource LogLevelToBrushConverter}}" />
 
-                                        <TextBlock Grid.Column="2"
+                                        <TextBlock x:Name="TimeText" Grid.Column="2"
                                                    VerticalAlignment="Center"
                                                    FontFamily="{Binding LogFontFamily, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                    FontSize="{Binding LogFontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
@@ -345,7 +393,7 @@
                                                    Foreground="{Binding Level, Converter={StaticResource LogLevelToBrushConverter}}"
                                                    Text="{Binding LevelText}" />
 
-                                        <TextBlock Grid.Column="4"
+                                        <TextBlock x:Name="MessageText" Grid.Column="4"
                                                    VerticalAlignment="Center"
                                                    FontFamily="{Binding LogFontFamily, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                    FontSize="{Binding LogFontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
@@ -354,6 +402,12 @@
                                                    TextTrimming="CharacterEllipsis"
                                                    TextWrapping="NoWrap" />
                                     </Grid>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Theme, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="Industrial">
+                                            <Setter TargetName="TimeText" Property="Foreground" Value="#FF94A3B8" />
+                                            <Setter TargetName="MessageText" Property="Foreground" Value="#FFE5E7EB" />
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>

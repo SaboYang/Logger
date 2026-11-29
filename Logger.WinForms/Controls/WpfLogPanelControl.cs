@@ -6,6 +6,7 @@ using System.Windows.Forms.Integration;
 using Logger.Core;
 using Logger.Core.Models;
 using WpfLogPanel = Logger.Wpf.Controls.LogPanelControl;
+using WpfLogPanelTheme = Logger.Wpf.Controls.LogPanelTheme;
 
 namespace Logger.WinForms.Controls
 {
@@ -26,12 +27,14 @@ namespace Logger.WinForms.Controls
         private LogLevelFilter _levelFilter = DefaultLevelFilter;
         private string _searchText = string.Empty;
         private bool _searchBoxVisible;
+        private WpfLogPanelTheme _theme;
 
         public WpfLogPanelControl()
         {
             _wpfLogPanel = new WpfLogPanel
             {
                 Header = _header,
+                Theme = _theme,
                 MaxLogEntries = _maxLogEntries,
                 LevelFilter = _levelFilter,
                 SearchText = _searchText,
@@ -47,6 +50,21 @@ namespace Logger.WinForms.Controls
             };
 
             Controls.Add(_elementHost);
+        }
+
+        /// <summary>
+        /// 获取或设置内部 WPF 日志面板的主题。
+        /// </summary>
+        [Category("Appearance")]
+        [DefaultValue(WpfLogPanelTheme.Default)]
+        public WpfLogPanelTheme Theme
+        {
+            get { return _theme; }
+            set
+            {
+                _theme = value;
+                ExecuteOnWpfThread(() => _wpfLogPanel.Theme = _theme);
+            }
         }
 
         [Category("Appearance")]

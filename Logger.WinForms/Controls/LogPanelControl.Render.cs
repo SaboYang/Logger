@@ -58,6 +58,7 @@ namespace Logger.WinForms.Controls
         private bool _autoScrollToEnd = true;
         private bool _highThroughputMode = true;
         private bool _searchBoxVisible;
+        private LogPanelTheme _theme;
         private int _maxLogEntries = 3000;
         private LogLevelFilter _levelFilter = DefaultLevelFilter;
         private ILoggerOutput _currentLogger;
@@ -199,7 +200,83 @@ namespace Logger.WinForms.Controls
             UpdateFilterUi();
             UpdateSearchUi();
             ApplyGridRenderMode();
+            ApplyTheme();
             AttachLogger(new LogStore());
+        }
+
+        /// <summary>
+        /// 获取或设置日志面板主题。
+        /// </summary>
+        public LogPanelTheme Theme
+        {
+            get { return _theme; }
+            set
+            {
+                if (!Enum.IsDefined(typeof(LogPanelTheme), value))
+                {
+                    throw new ArgumentOutOfRangeException(nameof(value));
+                }
+
+                if (_theme == value)
+                {
+                    return;
+                }
+
+                _theme = value;
+                ApplyTheme();
+            }
+        }
+
+        private void ApplyTheme()
+        {
+            bool industrial = _theme == LogPanelTheme.Industrial;
+            Color surface = industrial ? Color.FromArgb(31, 37, 43) : Color.White;
+            Color text = industrial ? Color.FromArgb(229, 231, 235) : Color.FromArgb(15, 23, 42);
+            Color muted = industrial ? Color.FromArgb(148, 163, 184) : Color.FromArgb(107, 114, 128);
+            Color selected = industrial ? Color.FromArgb(55, 65, 81) : Color.FromArgb(239, 246, 255);
+
+            BackColor = surface;
+            ForeColor = text;
+            _headerPanel.BackColor = industrial ? Color.FromArgb(24, 29, 34) : Color.Transparent;
+            _actionPanel.BackColor = _headerPanel.BackColor;
+            _headerLabel.ForeColor = text;
+            _searchTextBox.BackColor = industrial ? Color.FromArgb(41, 48, 55) : Color.White;
+            _searchTextBox.ForeColor = text;
+            _filterButton.BackColor = surface;
+            _filterButton.ForeColor = industrial ? Color.FromArgb(56, 189, 248) : Color.FromArgb(37, 99, 235);
+            _copyButton.BackColor = surface;
+            _copyButton.ForeColor = text;
+            _clearButton.BackColor = surface;
+            _clearButton.ForeColor = industrial ? Color.FromArgb(251, 113, 133) : Color.FromArgb(190, 24, 93);
+            _filterButton.FlatAppearance.MouseOverBackColor = industrial ? Color.FromArgb(41, 52, 62) : Color.FromArgb(239, 246, 255);
+            _filterButton.FlatAppearance.MouseDownBackColor = industrial ? Color.FromArgb(55, 65, 81) : Color.FromArgb(219, 234, 254);
+            _copyButton.FlatAppearance.MouseOverBackColor = industrial ? Color.FromArgb(41, 52, 62) : Color.FromArgb(241, 245, 249);
+            _copyButton.FlatAppearance.MouseDownBackColor = industrial ? Color.FromArgb(55, 65, 81) : Color.FromArgb(226, 232, 240);
+            _clearButton.FlatAppearance.MouseOverBackColor = industrial ? Color.FromArgb(69, 35, 43) : Color.FromArgb(255, 241, 242);
+            _clearButton.FlatAppearance.MouseDownBackColor = industrial ? Color.FromArgb(88, 43, 53) : Color.FromArgb(255, 228, 230);
+            _filterMenu.BackColor = industrial ? Color.FromArgb(41, 48, 55) : Color.White;
+            _filterMenu.ForeColor = text;
+            foreach (ToolStripItem item in _filterMenu.Items)
+            {
+                item.BackColor = _filterMenu.BackColor;
+                item.ForeColor = text;
+            }
+
+            _logGrid.BackgroundColor = surface;
+            _logGrid.GridColor = industrial ? Color.FromArgb(55, 65, 81) : Color.FromArgb(229, 231, 235);
+            _logGrid.DefaultCellStyle.BackColor = surface;
+            _logGrid.DefaultCellStyle.ForeColor = text;
+            _logGrid.DefaultCellStyle.SelectionBackColor = selected;
+            _logGrid.DefaultCellStyle.SelectionForeColor = text;
+            _logGrid.RowsDefaultCellStyle = _logGrid.DefaultCellStyle;
+            _logGrid.ColumnHeadersDefaultCellStyle.BackColor = surface;
+            _logGrid.ColumnHeadersDefaultCellStyle.ForeColor = text;
+            _messageColumn.DefaultCellStyle = new DataGridViewCellStyle(_logGrid.DefaultCellStyle)
+            {
+                WrapMode = _highThroughputMode ? DataGridViewTriState.False : DataGridViewTriState.True,
+                Alignment = DataGridViewContentAlignment.TopLeft
+            };
+            _logGrid.Invalidate();
         }
 
         [Category("Appearance")]
@@ -713,8 +790,11 @@ namespace Logger.WinForms.Controls
                 return;
             }
 
-            e.CellStyle.BackColor = Color.White;
-            e.CellStyle.SelectionBackColor = Color.FromArgb(239, 246, 255);
+            bool industrial = _theme == LogPanelTheme.Industrial;
+            e.CellStyle.BackColor = industrial ? Color.FromArgb(23, 28, 33) : Color.White;
+            e.CellStyle.SelectionBackColor = industrial
+                ? Color.FromArgb(55, 65, 81)
+                : Color.FromArgb(239, 246, 255);
 
             if (e.ColumnIndex == 0)
             {
@@ -729,7 +809,9 @@ namespace Logger.WinForms.Controls
 
             if (e.ColumnIndex == 1)
             {
-                e.CellStyle.ForeColor = Color.FromArgb(156, 163, 175);
+                e.CellStyle.ForeColor = industrial
+                    ? Color.FromArgb(148, 163, 184)
+                    : Color.FromArgb(156, 163, 175);
                 e.CellStyle.SelectionForeColor = e.CellStyle.ForeColor;
                 e.CellStyle.Font = _logGrid.DefaultCellStyle.Font;
                 e.CellStyle.WrapMode = DataGridViewTriState.False;
@@ -743,7 +825,9 @@ namespace Logger.WinForms.Controls
             }
             else
             {
-                e.CellStyle.ForeColor = Color.FromArgb(15, 23, 42);
+                e.CellStyle.ForeColor = industrial
+                    ? Color.FromArgb(229, 231, 235)
+                    : Color.FromArgb(15, 23, 42);
                 e.CellStyle.SelectionForeColor = e.CellStyle.ForeColor;
                 e.CellStyle.Font = _logGrid.DefaultCellStyle.Font;
                 e.CellStyle.WrapMode = _highThroughputMode

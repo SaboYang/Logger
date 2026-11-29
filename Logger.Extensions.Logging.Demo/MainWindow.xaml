@@ -64,6 +64,7 @@
         <lw:LogPanelControl x:Name="LogPanel"
                             Grid.Row="2"
                             Header="DI 日志面板"
+                            Theme="Industrial"
                             SearchBoxVisible="True" />
     </Grid>
 </Window>

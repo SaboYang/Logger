@@ -149,6 +149,7 @@ var hostPanel = new WpfLogPanelControl
 {
     Dock = DockStyle.Fill,
     Header = ""WPF 日志演示"",
+    Theme = Logger.Wpf.Controls.LogPanelTheme.Industrial,
     Logger = logger,
     MaxLogEntries = 30000
 };
@@ -164,6 +165,7 @@ logger.Error(""line1\r\nline2"");"
             {
                 Dock = DockStyle.Fill,
                 Header = _panelHeader,
+                Theme = Logger.Wpf.Controls.LogPanelTheme.Industrial,
                 MaxLogEntries = Math.Max(_stressLogCount + 1000, 8000),
                 Margin = new Padding(0)
             };

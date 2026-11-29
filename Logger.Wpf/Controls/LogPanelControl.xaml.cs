@@ -58,6 +58,25 @@ namespace Logger.Wpf.Controls
                 typeof(LogPanelControl),
                 new PropertyMetadata("运行日志"));
 
+        /// <summary>
+        /// 标识日志面板主题的依赖属性。
+        /// </summary>
+        public static readonly DependencyProperty ThemeProperty =
+            DependencyProperty.Register(
+                nameof(Theme),
+                typeof(LogPanelTheme),
+                typeof(LogPanelControl),
+                new PropertyMetadata(LogPanelTheme.Default));
+
+        /// <summary>
+        /// 获取或设置日志面板主题。
+        /// </summary>
+        public LogPanelTheme Theme
+        {
+            get { return (LogPanelTheme)GetValue(ThemeProperty); }
+            set { SetValue(ThemeProperty, value); }
+        }
+
         public static readonly DependencyProperty MaxLogEntriesProperty =
             DependencyProperty.Register(
                 nameof(MaxLogEntries),
