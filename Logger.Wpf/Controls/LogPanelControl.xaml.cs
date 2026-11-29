@@ -565,7 +565,7 @@ namespace Logger.Wpf.Controls
             }
 
             Window owner = Window.GetWindow(this);
-            LogEntryDetailWindow detailWindow = new LogEntryDetailWindow(entry)
+            LogEntryDetailWindow detailWindow = new LogEntryDetailWindow(entry, Theme)
             {
                 Owner = owner,
                 WindowStartupLocation = owner != null ? WindowStartupLocation.CenterOwner : WindowStartupLocation.CenterScreen
@@ -855,14 +855,22 @@ namespace Logger.Wpf.Controls
 
         private sealed class LogEntryDetailWindow : Window
         {
-            public LogEntryDetailWindow(LogEntry entry)
+            public LogEntryDetailWindow(LogEntry entry, LogPanelTheme theme)
             {
+                bool industrial = theme == LogPanelTheme.Industrial;
+                Brush surfaceBrush = industrial
+                    ? new SolidColorBrush(Color.FromRgb(31, 37, 43))
+                    : Brushes.White;
+                Brush textBrush = industrial
+                    ? new SolidColorBrush(Color.FromRgb(229, 231, 235))
+                    : new SolidColorBrush(Color.FromRgb(15, 23, 42));
+
                 Title = "日志详情";
                 Width = 820;
                 Height = 560;
                 MinWidth = 640;
                 MinHeight = 420;
-                Background = Brushes.White;
+                Background = surfaceBrush;
                 FontFamily = new FontFamily("Microsoft YaHei UI");
                 FontSize = 13;
                 ResizeMode = ResizeMode.CanResize;
@@ -878,7 +886,9 @@ namespace Logger.Wpf.Controls
                 Label timestampLabel = new Label
                 {
                     Content = string.Format("时间: {0}", FormatTimestamp(entry)),
-                    Foreground = new SolidColorBrush(Color.FromRgb(55, 65, 81)),
+                    Foreground = industrial
+                        ? new SolidColorBrush(Color.FromRgb(148, 163, 184))
+                        : new SolidColorBrush(Color.FromRgb(55, 65, 81)),
                     Padding = new Thickness(0, 0, 0, 2),
                     Margin = new Thickness(0)
                 };
@@ -902,9 +912,15 @@ namespace Logger.Wpf.Controls
                     VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
                     FontFamily = new FontFamily("Consolas"),
                     FontSize = 12,
-                    Background = Brushes.White,
-                    Foreground = new SolidColorBrush(Color.FromRgb(15, 23, 42)),
-                    BorderBrush = new SolidColorBrush(Color.FromRgb(229, 231, 235)),
+                    Background = industrial
+                        ? new SolidColorBrush(Color.FromRgb(23, 28, 33))
+                        : Brushes.White,
+                    Foreground = textBrush,
+                    SelectionBrush = new SolidColorBrush(Color.FromRgb(37, 99, 235)),
+                    SelectionOpacity = 0.7,
+                    BorderBrush = new SolidColorBrush(industrial
+                        ? Color.FromRgb(70, 81, 91)
+                        : Color.FromRgb(229, 231, 235)),
                     BorderThickness = new Thickness(1),
                     Padding = new Thickness(8)
                 };
@@ -923,9 +939,11 @@ namespace Logger.Wpf.Controls
                     Height = 30,
                     Margin = new Thickness(0, 12, 0, 0),
                     Padding = new Thickness(16, 0, 16, 0),
-                    Background = new SolidColorBrush(Color.FromRgb(255, 255, 255)),
-                    Foreground = new SolidColorBrush(Color.FromRgb(15, 23, 42)),
-                    BorderBrush = new SolidColorBrush(Color.FromRgb(217, 226, 236))
+                    Background = surfaceBrush,
+                    Foreground = textBrush,
+                    BorderBrush = new SolidColorBrush(industrial
+                        ? Color.FromRgb(70, 81, 91)
+                        : Color.FromRgb(217, 226, 236))
                 };
                 closeButton.Click += delegate { Close(); };
                 buttonPanel.Children.Add(closeButton);

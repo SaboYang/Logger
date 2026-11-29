@@ -767,7 +767,7 @@ namespace Logger.WinForms.Controls
                 return;
             }
 
-            using (CellContentDialog dialog = new CellContentDialog(entry))
+            using (CellContentDialog dialog = new CellContentDialog(entry, _theme))
             {
                 Form owner = FindForm();
                 if (owner != null)
@@ -1609,14 +1609,18 @@ namespace Logger.WinForms.Controls
 
         private sealed class CellContentDialog : Form
         {
-            public CellContentDialog(LogEntry entry)
+            public CellContentDialog(LogEntry entry, LogPanelTheme theme)
             {
+                bool industrial = theme == LogPanelTheme.Industrial;
+                Color surface = industrial ? Color.FromArgb(31, 37, 43) : Color.White;
+                Color text = industrial ? Color.FromArgb(229, 231, 235) : Color.FromArgb(15, 23, 42);
+
                 Text = "日志详情";
                 StartPosition = FormStartPosition.CenterParent;
                 MinimumSize = new Size(640, 420);
                 ClientSize = new Size(820, 560);
                 Font = new Font("Microsoft YaHei UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
-                BackColor = Color.White;
+                BackColor = surface;
                 FormBorderStyle = FormBorderStyle.SizableToolWindow;
                 MaximizeBox = false;
                 MinimizeBox = false;
@@ -1629,7 +1633,8 @@ namespace Logger.WinForms.Controls
                     Height = 24,
                     Padding = new Padding(12, 0, 12, 0),
                     Text = string.Format("时间: {0:yyyy-MM-dd HH:mm:ss.fff}", entry.Timestamp),
-                    ForeColor = Color.FromArgb(55, 65, 81)
+                    ForeColor = industrial ? Color.FromArgb(148, 163, 184) : Color.FromArgb(55, 65, 81),
+                    BackColor = surface
                 };
 
                 Label levelLabel = new Label
@@ -1641,17 +1646,20 @@ namespace Logger.WinForms.Controls
                     ForeColor = GetLevelColor(entry.Level)
                 };
 
-                TextBox contentTextBox = new TextBox
+                RichTextBox contentTextBox = new RichTextBox
                 {
                     Dock = DockStyle.Fill,
                     BorderStyle = BorderStyle.FixedSingle,
                     ReadOnly = true,
                     Multiline = true,
-                    ScrollBars = ScrollBars.Both,
+                    ScrollBars = RichTextBoxScrollBars.Both,
                     WordWrap = false,
                     Font = new Font("Consolas", 9F, FontStyle.Regular, GraphicsUnit.Point),
-                    BackColor = Color.White,
-                    ForeColor = Color.FromArgb(15, 23, 42),
+                    BackColor = industrial ? Color.FromArgb(23, 28, 33) : Color.White,
+                    ForeColor = text,
+                    SelectionBackColor = Color.FromArgb(37, 99, 235),
+                    SelectionColor = Color.White,
+                    HideSelection = false,
                     Text = NormalizeTooltipMessage(entry.Message)
                 };
 
@@ -1661,15 +1669,25 @@ namespace Logger.WinForms.Controls
                     Width = 88,
                     Height = 30,
                     Anchor = AnchorStyles.Right | AnchorStyles.Bottom,
-                    DialogResult = DialogResult.OK
+                    DialogResult = DialogResult.OK,
+                    FlatStyle = industrial ? FlatStyle.Flat : FlatStyle.System,
+                    UseVisualStyleBackColor = !industrial,
+                    BackColor = surface,
+                    ForeColor = text
                 };
+                if (industrial)
+                {
+                    closeButton.FlatAppearance.BorderColor = Color.FromArgb(70, 81, 91);
+                    closeButton.FlatAppearance.MouseOverBackColor = Color.FromArgb(41, 52, 62);
+                    closeButton.FlatAppearance.MouseDownBackColor = Color.FromArgb(55, 65, 81);
+                }
 
                 Panel bottomPanel = new Panel
                 {
                     Dock = DockStyle.Bottom,
                     Height = 48,
                     Padding = new Padding(0, 8, 12, 8),
-                    BackColor = Color.White
+                    BackColor = surface
                 };
                 bottomPanel.Controls.Add(closeButton);
 
